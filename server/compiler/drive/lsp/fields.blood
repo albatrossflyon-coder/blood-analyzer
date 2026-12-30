@@ -29,7 +29,7 @@ priv fn lsp_type_row(be: LspBackend, tag: str, ns: str, name: str) -> Option<u64
 /// Members of the type, trait or impl at `row`, read from its own source text.
 priv fn lsp_type_members(be: LspBackend, row: u64) -> Vec<(str, LspField)> needs { std.sys.Fs } {
     let d = be.defs[row]
-    let cache: Map<str, (str, blood.lsp.LineIndex)> = Map.new()
+    let cache: Map<str, Option<(str, blood.lsp.LineIndex)>> = Map.new()
     let (text, _) = lsp_read_file_text(be, be.uri_by_rel, d.path, mut cache, true) ?? return []
     if d.span.hi > text.len() || !text.is_char_boundary(d.span.lo) || !text.is_char_boundary(d.span.hi) { return [] }
     let head = "namespace field\n"

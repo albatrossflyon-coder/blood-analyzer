@@ -62,7 +62,7 @@ priv fn lsp_rename(
     trial.roots_ready = true
     trial.encoding = be.encoding
     trial.open_docs = be.open_docs.clone()
-    let cache = Map.new<str, (str, blood.lsp.LineIndex)>()
+    let cache = Map.new<str, Option<(str, blood.lsp.LineIndex)>>()
     let checks: Vec<(str, u64)> = []
     for path in groups.keys_view() {
         let uri = lsp_uri_for_rel(be, be.uri_by_rel, path) ?? return .Refused("Missing source URI.")
